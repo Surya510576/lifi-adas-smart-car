@@ -93,11 +93,12 @@ The sketch reads single-character commands on Serial1 at 9600 baud.
 ## Behavior and tuning
 
 The sketch warns at distances from 15 cm up to, but not including, 20 cm.
-A nonzero distance below 15 cm triggers an obstacle alert and a motor-stop call.
+A nonzero distance below 15 cm enters an obstacle branch and calls motor-stop,
+unless the higher-priority temperature alert is active. A zero reading is ignored.
 The high-temperature condition is set to above 60 °C.
 The LDR threshold is 250; readings depend on the sensor circuit and lighting.
 Adjust constants in the sketch for the hardware and test the resulting behavior.
-Bluetooth commands are processed after alert handling, so the prototype
+Bluetooth movement commands can re-enable motors after alert handling, so the prototype
 should not be treated as a fail-safe collision avoidance system.
 
  ## Repository contents
@@ -106,3 +107,10 @@ should not be treated as a fail-safe collision avoidance system.
   - `lifi-vehicle-safety-report.pdf` — project report
   - `vehicle-prototype.png` — prototype photo from the report
   - `README.md` — overview and setup notes
+- `vehicle-output-readings.png` — example recorded data from the report
+
+## Example output
+The report includes SD-card records with event, distance, temperature and front/back intensity readings.
+These are examples from the report, not a new test of the included sketch.
+
+![Example SD-card output readings from the report](vehicle-output-readings.png)
